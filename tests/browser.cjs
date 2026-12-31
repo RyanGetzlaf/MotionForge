@@ -18,6 +18,19 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   await page.locator('[data-lang="ru"]').click();assert.equal(await page.locator('html').getAttribute('lang'),'ru');assert.equal(await page.locator('#catalog-heading').innerText(),'Эффекты');
   assert.equal(await page.locator('#search').getAttribute('placeholder'),'Поиск эффектов…');
   await page.locator('[data-lang="en"]').click();assert.equal(await page.locator('html').getAttribute('lang'),'en');
+  assert.equal(await page.locator('[data-wing]').count(),2);
+  assert.ok(await page.locator('[data-wing="next"]').isVisible(),'next preview visible on desktop');
+  await page.locator('[data-wing="next"]').click();assert.equal(await page.locator('#preset-name').textContent(),'Paper assembly');
+  await page.locator('[data-wing="prev"]').click();assert.equal(await page.locator('#preset-name').textContent(),'Signal loop');
+  assert.ok(await page.locator('#presets').evaluate(el=>el.scrollWidth>el.clientWidth),'filmstrip horizontally scrolls');
+  await page.locator('#rail-next').click();
+  assert.ok(await page.locator('#presets').evaluate(el=>el.scrollLeft>0),'filmstrip button scrolls');
+  const sample=page.locator('[data-preset="neon"] canvas');
+  await page.locator('[data-preset="neon"]').hover();const reducedA=await sample.evaluate(c=>c.toDataURL());await page.waitForTimeout(260);const reducedB=await sample.evaluate(c=>c.toDataURL());assert.equal(reducedA,reducedB,'reduced motion thumbnail static');
+  await page.locator('#preset-name').hover();await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('[data-preset="neon"]').hover();await page.waitForTimeout(130);const hoverA=await sample.evaluate(c=>c.toDataURL());await page.waitForTimeout(230);const hoverB=await sample.evaluate(c=>c.toDataURL());assert.notEqual(hoverA,hoverB,'real animated hover thumbnail');
+  await page.locator('#preset-name').hover();await page.waitForTimeout(120);const stillA=await sample.evaluate(c=>c.toDataURL());await page.waitForTimeout(140);assert.equal(await sample.evaluate(c=>c.toDataURL()),stillA,'leaving hover stops sample render');
+  await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('#play').getAttribute('data-playing'),'false');
   const results=await page.evaluate(()=>{
    const M=window.MotionForge,cv=document.createElement('canvas');cv.width=270;cv.height=480;
    return M.PRESETS.map(p=>{
@@ -28,7 +41,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   assert.equal(results.length,10); for(const r of results){assert.ok(r.equal,r.id+' deterministic');assert.ok(r.moving,r.id+' animated');assert.ok(r.colored,r.id+' tint works');}
   await page.locator('[data-preset="neon"]').click();assert.equal(await page.locator('#preset-name').textContent(),'Signal loop');
   await page.locator('#timeline').evaluate(el=>{el.value='1.7';el.dispatchEvent(new Event('input'))});
-  await page.screenshot({path:path.join(out,'desktop.png')});
+  await page.screenshot({path:path.join(out,'desktop.png'),fullPage:true});
   await page.locator('[data-format="16:9"]').click();
   assert.deepEqual(await page.locator('#preview').evaluate(c=>[c.width,c.height]),[960,540]);
   await page.locator('#speed').evaluate(el=>{el.value='1.5';el.dispatchEvent(new Event('input'))});
@@ -44,12 +57,12 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   if(webmSupported){let webm=fs.readFileSync(await getDownload('#webm','test.webm'));assert.ok(webm.length>1000);assert.equal(webm.subarray(0,4).toString('hex'),'1a45dfa3');await page.waitForFunction(()=>document.body.getAttribute('aria-busy')==='false');}
   await page.evaluate(()=>{window.MediaRecorder=undefined});
   const fallback=fs.readFileSync(await getDownload('#webm','fallback.png'));assert.equal(fallback.subarray(1,4).toString(),'PNG');
-  await page.setViewportSize({width:390,height:844});await page.locator('[data-preset="sparks"]').click();await page.locator('#timeline').evaluate(el=>{el.value='1.6';el.dispatchEvent(new Event('input'))});
+  await page.setViewportSize({width:390,height:844});assert.equal(await page.locator('[data-wing="next"]').isVisible(),false);await page.locator('[data-preset="sparks"]').click();await page.locator('#timeline').evaluate(el=>{el.value='1.6';el.dispatchEvent(new Event('input'))});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile no horizontal overflow');
   await page.screenshot({path:path.join(out,'mobile.png'),fullPage:true});
   await page.locator('[data-lang="en"]').click();assert.equal(await page.locator('#catalog-heading').innerText(),'Effects');
   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
-  const report={render:results,webmSupported,externalRequests:unexpected.length,pageErrors:errors.length,viewport:'desktop 1440x900 / mobile 390x844',language:'EN default, RU switch, EN switch, RU search',downloads:'JSON, PNG, WebM (if supported), PNG fallback',status:'PASS'};
+  const report={render:results,webmSupported,externalRequests:unexpected.length,pageErrors:errors.length,viewport:'desktop 1440x900 / mobile 390x844',language:'EN default, RU switch, EN switch, RU search',gallery:'neighbor preview navigation, horizontal filmstrip, responsive wings, actual hover changes/exit stops, reduced motion static',downloads:'JSON, PNG, WebM (if supported), PNG fallback',status:'PASS'};
   fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

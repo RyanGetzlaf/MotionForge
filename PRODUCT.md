@@ -1,0 +1,2 @@
+# MotionForge
+Local creative tool for selecting, adjusting, previewing and exporting ten deterministic procedural motion presets. Primary workflow: choose a look, inspect the actual rendered canvas, tune parameters, export JSON/PNG/WebM. Browser offline, no account, uploads, payment or remote dependencies. EN/RU and portable HTML. M2 8 GB is target hardware. Not a fluid simulator, generic timeline editor, real object tracker, or video generator.

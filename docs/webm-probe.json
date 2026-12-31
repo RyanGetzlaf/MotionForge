@@ -4,11 +4,11 @@
       "codec_name": "vp9",
       "width": 540,
       "height": 960,
-      "r_frame_rate": "60000/1001",
+      "r_frame_rate": "30/1",
       "nb_read_frames": "120"
     }
   ],
   "first_pts_seconds": 0.0,
-  "last_pts_seconds": 3.981,
-  "measured_frames_per_second": 29.89
+  "last_pts_seconds": 3.97,
+  "measured_frames_per_second": 29.97
 }

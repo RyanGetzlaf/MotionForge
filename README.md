@@ -6,7 +6,11 @@
 
 A zero-dependency offline motion-design preset workshop. Pick a style, adjust its parameters, preview the result, and reuse it in a video workflow. This is a local browser tool, **not** a full compositor or AI video generator.
 
-![Desktop preview](docs/preview.png)
+![Screening Room v1.2](docs/preview.png)
+
+### Screening Room v1.2
+
+Explore a spatial collection of live procedural canvases. The selected scene sits in a glass frame between two clickable neighboring scenes, while the horizontal filmstrip reveals all ten presets. Hover or keyboard-focus a preview to animate only that preview; reduced-motion users get a static gallery. Swipe the filmstrip on mobile. The inspector and export remain separate from the cinematic presentation.
 
 ## Quick start
 
@@ -68,7 +72,7 @@ PLAYWRIGHT_PATH=/path/to/playwright CHROME_PATH=/path/to/chrome node tests/brows
 ```
 No testing dependencies are needed at runtime. This repository does not vendor Playwright. Browser test output is written to `artifacts/`.
 
-On a Mac mini M2, official installed Chrome in an isolated headless profile: 10/10 presets returned identical output at equal time/settings, changed pixels over time and responded to tint. Browser integration checked aspect, controls, search, JSON import/download, PNG dimensions, WebM actual recording and PNG fallback. Zero external URL requests and zero page errors. WebM test was decoded using local FFmpeg. The EN/RU switch and preference persistence were tested in the portable HTML. See [browser report](docs/browser-report.json), [brand report](docs/brand-report.json), [Russian desktop](docs/preview-ru.png) and [mobile preview](docs/mobile.png).
+On a Mac mini M2, official installed Chrome in an isolated headless profile: 10/10 presets returned identical output at equal time/settings, changed pixels over time and responded to tint. Browser integration checked aspect, controls, search, JSON import/download, PNG dimensions, WebM actual recording and PNG fallback. Zero external URL requests and zero page errors. WebM test was decoded using local FFmpeg. The EN/RU switch and preference persistence were tested in the portable HTML. V1.2 also verifies actual hover pixels changing, stopping after hover exit, reduced-motion static previews, neighboring scene navigation, and horizontally scrolling the filmstrip. See [design notes](DESIGN.md) and [local design audit](docs/design-review-v12.md). See [browser report](docs/browser-report.json), [brand report](docs/brand-report.json), [Russian desktop](docs/preview-ru.png) and [mobile preview](docs/mobile.png).
 
 ## Brand assets
 
