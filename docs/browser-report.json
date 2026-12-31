@@ -1,0 +1,71 @@
+{
+  "render": [
+    {
+      "id": "snow",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "smoke",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "sparks",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "neon",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "paper",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "type",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "chart",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "highlight",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "orbit",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    },
+    {
+      "id": "ripple",
+      "equal": true,
+      "moving": true,
+      "colored": true
+    }
+  ],
+  "webmSupported": true,
+  "externalRequests": 0,
+  "pageErrors": 0,
+  "viewport": "desktop 1440x900 / mobile 390x844",
+  "language": "EN default, RU switch, EN switch, RU search",
+  "downloads": "JSON, PNG, WebM (if supported), PNG fallback",
+  "status": "PASS"
+}

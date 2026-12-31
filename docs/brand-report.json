@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "assets": [
+    "mark.png 256x256",
+    "favicon.png 64x64",
+    "banner.png 1200x400"
+  ],
+  "standaloneLanguages": [
+    "en",
+    "ru"
+  ],
+  "languagePersistence": true,
+  "desktop": "1440x920",
+  "mobile": "390x844",
+  "externalRequests": 0,
+  "pageErrors": 0
+}

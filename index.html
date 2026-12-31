@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MotionForge — Offline Motion Lab</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 64 64" width="43" height="43"><path fill="currentColor" d="M6 22 27 10 39 17 18 29 18 45 6 52Z M25 47 46 35 46 19 58 12 58 42 37 54Z"/></svg><div><strong>MotionForge</strong><small data-i18n="brand">OFFLINE MOTION LAB</small></div></a>
+ <div class="header-right"><div class="header-status"><span class="led"></span><span data-i18n="offlineStatus">Local · no cloud</span><span class="version">V1.1</span></div>
+ <div class="language" role="group" data-aria="language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div></div>
+</header>
+<main class="layout">
+ <aside class="catalog panel" aria-labelledby="catalog-heading">
+  <div class="section-title catalog-title"><div><h1 id="catalog-heading" data-i18n="effects">Effects</h1><p data-i18n="catalogDesc">Choose your visual language</p></div><span class="count">10</span></div>
+  <label class="sr-only" for="search" data-i18n="searchLabel">Search effects</label><div class="search-shell"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="search" class="search" type="search" placeholder="Search effects…" data-placeholder="search" autocomplete="off"></div>
+  <div id="presets" class="presets" data-aria="catalog"></div>
+  <p id="empty" class="empty" data-i18n="empty" hidden>No matching effects.</p>
+ </aside>
+ <section class="workspace panel" data-aria="preview">
+  <div class="stage-top"><div><div class="eyebrow"><span class="scene-index" id="scene-index">04</span><span data-i18n="scene">LIVE SCENE</span></div><h2 id="preset-name">Signal loop</h2><p id="preset-desc">Glowing animated orbit lines</p></div><div class="stage-options"><span class="format-label" data-i18n="aspect">ASPECT</span><div class="format-group" data-aria="aspectRatio"><button type="button" data-format="9:16" aria-pressed="true">9:16</button><button type="button" data-format="16:9" aria-pressed="false">16:9</button></div></div></div>
+  <div class="stage" id="stage"><div class="stage-corner tl"></div><div class="stage-corner tr"></div><div class="stage-corner bl"></div><div class="stage-corner br"></div><canvas id="preview" width="540" height="960" role="img" aria-label="Preview of selected effect"><p data-i18n="noCanvas">Your browser does not support Canvas.</p></canvas><span class="viewport-label" id="res-label">540 × 960</span><span class="stage-tag" data-i18n="canvasTag">CANVAS 2D</span></div>
+  <div class="transport"><button id="play" type="button" data-aria="pause">Ⅱ</button><button id="restart" type="button" data-aria="restart">↺</button><label class="sr-only" for="timeline" data-i18n="timeline">Preview time</label><input id="timeline" type="range" min="0" max="4" step=".01" value="0"><output id="timecode">00:00 / 00:04</output></div>
+ </section>
+ <aside class="inspector panel" aria-labelledby="inspector-heading">
+  <div class="section-title"><h2 id="inspector-heading" data-i18n="controls">Controls</h2><p data-i18n="controlsDesc">Tune the look and movement</p></div>
+  <div class="control color-control"><label for="color" data-i18n="color">Effect color</label><div><input id="color" type="color" value="#65f1d4"><output id="color-value">#65F1D4</output></div></div>
+  <div class="control"><label for="speed"><span data-i18n="speed">Speed</span><output id="speed-value">1.00×</output></label><input id="speed" type="range" min=".25" max="2.5" step=".05" value="1"></div>
+  <div class="control"><label for="intensity"><span data-i18n="intensity">Intensity</span><output id="intensity-value">75%</output></label><input id="intensity" type="range" min="0" max="1" step=".05" value=".75"></div>
+  <div class="control seed-control"><label for="seed"><span data-i18n="seed">Seed</span><small data-i18n="repeatability">Repeatability</small></label><input id="seed" type="number" min="0" max="4294967295" step="1" value="42"></div>
+  <div class="control checkbox-control"><label for="labels"><span data-i18n="labels">On-frame titles</span><input type="checkbox" id="labels" checked></label></div>
+  <button id="reset" class="secondary full"><span aria-hidden="true">↺</span> <span data-i18n="reset">Reset controls</span></button>
+  <div class="export-section"><h2 data-i18n="export">Export</h2><p data-i18n="exportDesc">Save this scene to your device.</p>
+   <button id="webm" class="primary full"><span aria-hidden="true">▶</span> <span data-i18n="video">WebM video</span><small data-i18n="videoMeta">4 s · 30 fps</small></button>
+   <div class="export-row"><button id="png" class="secondary" data-i18n="png">PNG frame</button><button id="json" class="secondary" data-i18n="json">JSON preset</button></div>
+   <input id="import" class="sr-only" type="file" accept=".json,application/json"><label class="import-label" for="import" data-i18n="import">Import JSON</label>
+   <p id="status" class="status" role="status" aria-live="polite">Ready to export.</p>
+  </div>
+  <div class="footnote"><b data-i18n="privacy">Nothing uploads.</b> <span data-i18n="privacyDesc">Settings, artwork and files stay in your browser. Save JSON to reproduce the scene on another device.</span></div>
+ </aside>
+</main>
+<footer class="footer"><a href="#top" class="footer-brand"><svg aria-hidden="true" viewBox="0 0 64 64" width="19" height="19"><path fill="currentColor" d="M6 22 27 10 39 17 18 29 18 45 6 52Z M25 47 46 35 46 19 58 12 58 42 37 54Z"/></svg>MotionForge <span>MIT</span></a><span data-i18n="footer">Original procedural presets</span><span class="footer-meta">CANVAS 2D · NO API</span></footer>
+</body>
+</html>
